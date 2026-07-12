@@ -1,0 +1,37 @@
+# Gmail 請求書ダウンローダー設定
+#
+# Gmail の検索クエリと同じ書式で対象メールを絞り込みます。
+# https://support.google.com/mail/answer/7190
+
+gmail:
+  # 検索クエリ。差出人やキーワードを自分の請求書メールに合わせて調整してください。
+  query: 'newer_than:60d (請求書 OR ご請求 OR invoice OR receipt OR 領収書)'
+  # 差出人ホワイトリスト（空なら全差出人を対象）
+  allowed_senders: []
+  #  例:
+  #  - billing@example.com
+  #  - "@stripe.com"          # ドメイン後方一致
+
+download:
+  # 保存先ディレクトリ
+  save_dir: ./invoices
+  # メール本文から拾うリンクの優先パターン（正規表現、上から順に評価）
+  link_patterns:
+    - 'https?://[^\s"''<>]+\.pdf\b[^\s"''<>]*'
+    - 'https?://[^\s"''<>]*(?:invoice|receipt|billing|seikyu|download)[^\s"''<>]*'
+  # リンク先ページ内でクリックを試すボタン/リンクの文言（Playwright フォールバック用）
+  click_texts:
+    - 請求書をダウンロード
+    - ダウンロード
+    - Download invoice
+    - Download PDF
+    - Download
+    - PDF
+  # 1通のメールから辿るリンクの最大数
+  max_links_per_message: 3
+  # ページ操作のタイムアウト（秒）
+  page_timeout: 30
+
+state:
+  # 処理済みメールIDの記録ファイル
+  file: ./.state/processed_ids.json

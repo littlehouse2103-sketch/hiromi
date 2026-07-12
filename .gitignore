@@ -1,0 +1,13 @@
+# 認証情報 — 絶対にコミットしない
+credentials.json
+token.json
+
+# 実行時生成物
+invoices/
+.state/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
