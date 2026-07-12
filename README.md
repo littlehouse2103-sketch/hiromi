@@ -1,3 +1,12 @@
+# hiromi
+
+このリポジトリは以下を含む作業用リポジトリです。
+
+- **Gmail 請求書ダウンローダー**（下記）
+- **Taste Skill（デザインスキル集）**: HP改善・SNS・チラシ制作などで AIっぽい安っぽいUIを避けるためのスキル群を `.claude/skills/` に導入済み。詳細は [`.claude/skills/README.md`](.claude/skills/README.md) を参照。
+
+---
+
 # Gmail 請求書ダウンローダー
 
 Gmail に届いた請求書メールを自動で見つけて、**リンクを踏んで PDF をダウンロードして保存**するツールです。
