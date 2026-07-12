@@ -1,6 +1,7 @@
 # 認証情報 — 絶対にコミットしない
 credentials.json
 token.json
+portals.yaml
 
 # 実行時生成物
 invoices/

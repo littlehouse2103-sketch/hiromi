@@ -72,6 +72,26 @@ cron に登録すれば毎日自動で新着請求書を回収できます。
 0 9 * * * cd /path/to/hiromi && python -m gmail_invoice_dl.main >> invoice_dl.log 2>&1
 ```
 
+## ログインが必要な請求書サイト（会員ページ）
+
+ラディックスや中部電力ミライズのように「メールのリンク → 会員ページに
+ログイン → PDF」というタイプは `portals.yaml` で対応します。
+
+```bash
+# 1. サンプルをコピーしてログイン情報を記入（このPCの外には出ません）
+cp portals.yaml.example portals.yaml
+
+# 2. 初回だけ手動ログイン（2段階認証等があっても人間が突破すればOK）
+python -m gmail_invoice_dl.portals --setup radix
+python -m gmail_invoice_dl.portals --setup chuden
+
+# 3. 以降は全自動で回収
+python -m gmail_invoice_dl.portals
+```
+
+セッション（Cookie）は `.state/sessions/` に保存・再利用され、切れていれば
+`portals.yaml` の ID/パスワードで自動ログインし直します。
+
 ## 注意
 
 - `credentials.json` と `token.json` は**絶対にコミットしない**でください（`.gitignore` 済み）

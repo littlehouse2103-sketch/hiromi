@@ -1,0 +1,33 @@
+# ログインが必要な請求書サイトの設定
+#
+# ★ このファイルを「portals.yaml」という名前でコピーして、
+#    username / password に実際のログイン情報を記入してください。
+# ★ portals.yaml は .gitignore 済み。このPCの外には出ません。
+#    （このサンプルファイル自体にはパスワードを書かないこと）
+
+portals:
+  # ラディックス株式会社 お取引企業様専用ページ
+  - name: radix
+    login_url: https://www.radix.ad.jp/regist/login.php
+    # ログイン後に請求明細がある URL が分かればここに（不明なら省略可）
+    # invoice_url: https://www.radix.ad.jp/...
+    username: ここにID
+    password: ここにパスワード
+    click_texts:
+      - WEB請求明細
+      - 請求明細
+      - 請求書
+      - ダウンロード
+      - PDF
+
+  # 中部電力ミライズ ClubKatene（カテエネ）
+  - name: chuden
+    login_url: https://katene.chuden.jp/
+    username: ここにID
+    password: ここにパスワード
+    click_texts:
+      - 料金明細
+      - ご請求
+      - 明細
+      - ダウンロード
+      - PDF
